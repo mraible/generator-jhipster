@@ -234,7 +234,7 @@ _%>
             problem.setTitle(title);
         }
 
-        problem.setDetail(getCustomizedErrorDetails(err, problem.getDetail()));
+        problem.setDetail(getCustomizedErrorDetails(err, problem.getDetail(), problemTitle));
 
         Map<String, Object> problemProperties = problem.getProperties();
         if (problemProperties == null || !problemProperties.containsKey(MESSAGE_KEY)) problem.setProperty(
@@ -411,13 +411,14 @@ _%>
         );
     }
 
-    private String getCustomizedErrorDetails(Throwable err, String currentDetail) {
+    private String getCustomizedErrorDetails(Throwable err, String currentDetail, String originalTitle) {
         // Where we disagree with Spring defaults
         if (err instanceof NoResourceFoundException) return HttpStatus.NOT_FOUND.getReasonPhrase();
         if (currentDetail != null) return currentDetail;
 
-        // The message of such an exception is its whole body, the message key of the problem tells the error
-        if (err instanceof ErrorResponseException exp && exp.getBody() instanceof ProblemDetailWithCause) return null;
+        // The message of such an exception is its whole body: the title it was built with, like the default message of a
+        // BadRequestAlertException, tells this occurrence, while the problem takes the title of its status
+        if (err instanceof ErrorResponseException exp && exp.getBody() instanceof ProblemDetailWithCause) return originalTitle;
         // The message of such an exception starts with the code and the name of its status
         if (err instanceof ResponseStatusException exp) return getReasonOrStatus(exp);
 

@@ -98,6 +98,15 @@ class ExceptionTranslatorTest {
             detailWithProfile(JHipsterConstants.SPRING_PROFILE_PRODUCTION, new NoClassDefFoundError("com/mycompany/internal/Foo"))
         ).isEqualTo("Unexpected runtime exception");
     }
+<%_ if (!skipUserManagement) { _%>
+
+    @Test
+    void shouldKeepTheTitleOfAnInvalidPasswordAsItsDetail() {
+        assertThat(detailWithProfile(JHipsterConstants.SPRING_PROFILE_PRODUCTION, new InvalidPasswordException())).isEqualTo(
+            "Incorrect password"
+        );
+    }
+<%_ } _%>
 <%_ if (!reactive) { _%>
 
     @Test

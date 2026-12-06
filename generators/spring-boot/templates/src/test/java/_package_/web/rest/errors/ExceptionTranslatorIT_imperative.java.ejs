@@ -188,7 +188,8 @@ class ExceptionTranslatorIT {
             .andExpect(status().isBadRequest())
             .andExpect(header().string("X-<%- (!locals.skipClient && locals.frontendAppName) || camelizedBaseName %>-error", "error.testkey"))
             .andExpect(jsonPath("$.message").value("error.testkey"))
-            .andExpect(jsonPath("$.detail").doesNotExist());
+            .andExpect(jsonPath("$.title").value("Bad Request"))
+            .andExpect(jsonPath("$.detail").value("test bad request"));
     }
 
     @Test

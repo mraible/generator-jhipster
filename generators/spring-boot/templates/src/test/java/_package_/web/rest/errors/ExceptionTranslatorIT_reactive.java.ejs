@@ -281,8 +281,10 @@ class ExceptionTranslatorIT {
             .expectBody()
             .jsonPath("$.message")
             .isEqualTo("error.testkey")
+            .jsonPath("$.title")
+            .isEqualTo("Bad Request")
             .jsonPath("$.detail")
-            .doesNotExist();
+            .isEqualTo("test bad request");
     }
 
     @Test
